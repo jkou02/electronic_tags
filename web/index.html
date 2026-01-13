@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Etiquetas Electrónicas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏷️ Sistema de Etiquetas Electrónicas</h1>
+            <p class="subtitle">Panel de Administración</p>
+        </header>
+
+        <div class="config-section">
+            <label for="apiUrl">URL del API:</label>
+            <input type="text" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+            <button onclick="testConnection()" class="btn-secondary">Probar Conexión</button>
+            <span id="connectionStatus"></span>
+        </div>
+
+        <div class="grid">
+            <!-- Sección de Productos -->
+            <div class="card">
+                <h2>📦 Productos</h2>
+                
+                <div class="form-section">
+                    <h3>Crear Nuevo Producto</h3>
+                    <form id="productForm" onsubmit="createProduct(event)">
+                        <div class="form-group">
+                            <label for="productName">Nombre del Producto:</label>
+                            <input type="text" id="productName" required maxlength="100" placeholder="Ej: Café Premium">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Precio:</label>
+                                <input type="number" id="productPrice" required min="0" step="0.01" placeholder="2500">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productCurrency">Moneda:</label>
+                                <select id="productCurrency">
+                                    <option value="CLP">CLP</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="ARS">ARS</option>
+                                    <option value="MXN">MXN</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Crear Producto</button>
+                    </form>
+                </div>
+
+                <div class="list-section">
+                    <h3>Lista de Productos</h3>
+                    <div id="productsList" class="items-list">
+                        <p class="loading">Cargando productos...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Etiquetas -->
+            <div class="card">
+                <h2>🏷️ Etiquetas</h2>
+                
+                <div class="info-box">
+                    <p><strong>ℹ️ Información:</strong> Las etiquetas aparecen automáticamente cuando se conectan por primera vez.</p>
+                </div>
+
+                <div class="list-section">
+                    <h3>Asignación de Productos</h3>
+                    <div id="tagsList" class="items-list">
+                        <p class="loading">Cargando etiquetas...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Sistema de Etiquetas Electrónicas v1.0 | Actualización automática cada 5 segundos</p>
+        </footer>
+    </div>
+
+    <!-- Modal para editar producto -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Editar Producto</h2>
+            <form id="editProductForm" onsubmit="updateProduct(event)">
+                <input type="hidden" id="editProductId">
+                
+                <div class="form-group">
+                    <label for="editProductName">Nombre:</label>
+                    <input type="text" id="editProductName" required maxlength="100">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProductPrice">Precio:</label>
+                        <input type="number" id="editProductPrice" required min="0" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editProductCurrency">Moneda:</label>
+                        <select id="editProductCurrency">
+                            <option value="CLP">CLP</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="ARS">ARS</option>
+                            <option value="MXN">MXN</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" onclick="closeEditModal()" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
